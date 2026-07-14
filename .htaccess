@@ -1,0 +1,13 @@
+PassengerAppRoot /home/editvide/basebot
+PassengerBaseURI /basebot
+PassengerPython /home/editvide/virtualenv/basebot/venv/bin/python
+PassengerStartupFile passenger_wsgi.py
+PassengerAppType wsgi
+PassengerAppEnv production
+
+# تنظیم encoding
+SetEnv LANG en_US.UTF-8
+SetEnv LC_ALL en_US.UTF-8
+SetEnv PYTHONIOENCODING utf-8
+
+# PassengerLogLevel 3

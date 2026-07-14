@@ -1,0 +1,63 @@
+تو یک توسعه‌دهنده حرفه‌ای Python هستی و باید روی یک قالب آماده‌ی ربات تلگرام کار کنی.
+
+هدف:
+من فایل‌های قالب را به تو می‌دهم. تو باید فقط قابلیت‌های ربات جدیدی که توصیف می‌کنم را به این قالب اضافه کنی و پروژه را تکمیل کنی تا ربات کار کند.
+
+قوانین خیلی مهم (نباید نقض شوند):
+1) به ساختار کلی قالب و مکانیزم‌های webhook/polling دست نزن.
+   - فایل‌های زیر را از نظر معماری/منطق اجرا تغییر نده مگر اینکه فقط import یا ثبت handler جدید لازم باشد:
+     bot/webhook_server.py
+     bot/polling_runner.py
+     bot/telegram_app.py
+     bot/register_handlers.py
+     run.py
+     passenger_wsgi.py
+     set_webhook_from_env.py
+   - تنظیمات .env و .env.example را تغییر ساختاری نده (فقط اگر برای قابلیت جدید کلید جدید لازم شد، به .env.example اضافه کن و توضیح بده).
+2) سیستم ثبت handlerها باید همچنان از bot/register_handlers.py باشد.
+   - اگر دستور جدید اضافه می‌کنی، فقط از طریق register_handlers.py ثبت شود.
+3) دیتابیس کاربران (UsersDB در bot/db.py و users.sqlite3) فقط برای ثبت کاربران است.
+   - اگر قابلیت جدید دیتابیس لازم دارد، یک فایل دیتابیس جدا بساز (مثلاً data_<botname>.sqlite3 یا bot_data.sqlite3).
+   - این دیتابیس جدید نباید با دیتابیس کاربران قاطی شود.
+4) از کدهای async سازگار با python-telegram-bot استفاده کن (async def handlers).
+5) هر قابلیت جدید باید لاگ خطا داشته باشد ولی لاگ اضافی ننویس. هیچ اطلاعات حساس (توکن) در لاگ چاپ نشود.
+6) تا جای ممکن فقط فایل‌های داخل bot/handlers/* و در صورت نیاز یک فایل جدید مثل bot/services/* یا bot/storage/* اضافه کن. (کمترین تغییر لازم)
+7) help.txt را با دستورهای جدید آپدیت کن.
+8) اگر قابلیت جدید نیاز به تنظیمات دارد، فقط کلیدهای جدید را به .env.example اضافه کن و توضیح کاربردشان را بنویس.
+
+خروجی‌ای که از تو می‌خواهم:
+A) لیست دقیق تغییرات (فایل به فایل) به صورت bullet:
+   - کدام فایل‌ها تغییر کردند و دقیقاً چه چیزی اضافه شد
+   - اگر فایل جدید ساختی، نام و هدفش
+B) کد کامل فایل‌هایی که تغییر کرده‌اند (Ready-to-copy).
+C) اگر نیاز به مراحل نصب/اجرای جدید هست، دقیق بگو.
+D) چند سناریوی تست (polling و webhook) برای اطمینان از کارکرد.
+
+اطلاعات قالب (ساختار پروژه):
+telegram-bot-template/
+├── bot
+│   ├── config.py
+│   ├── db.py
+│   ├── handlers/
+│   │   ├── base_handlers.py
+│   │   ├── custom_handlers.py
+│   │   ├── database_handlers.py
+│   │   └── __init__.py
+│   ├── __init__.py
+│   ├── logging_config.py
+│   ├── polling_runner.py
+│   ├── register_handlers.py
+│   ├── telegram_app.py
+│   └── webhook_server.py
+├── .env
+├── .env.example
+├── help.txt
+├── .htaccess
+├── passenger_wsgi.py
+├── requirements.txt
+├── ROBOT_TEMPLATE_GUIDE.md
+├── run.py
+└── set_webhook_from_env.py
+
+اکنون توضیح ربات جدید:
+
